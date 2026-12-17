@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+
+couchdb_OLS/couchdb-data/
+couchdb_OLS/couchdb-etc/
+
+navidrome/data/
+
+samba/shared-disk/
+
+deprecated-services/jellyfin/cache
+deprecated-services/jellyfin/config

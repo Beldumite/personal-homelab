@@ -1,0 +1,19 @@
+services:
+  jellyfin:
+    image: lscr.io/linuxserver/jellyfin:latest
+    container_name: jellyfin
+    devices:
+      - /dev/dri:/dev/dri
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Jakarta
+      - JELLYFIN_PublishedServerUrl=http://${TAILSCALE_URL}:8096
+    volumes:
+      - /home/${USERNAME}/apps/jellyfin/config:/config
+      - /home/${USERNAME}/apps/jellyfin/cache:/var/cache/jellyfin
+      - /home/${USERNAME}/apps/samba/shared-disk/TvSeries:/data/tvshows
+      - /home/${USERNAME}/apps/samba/shared-disk/Movies:/data/movies
+    ports:
+      - 8096:8096
+    restart: unless-stopped

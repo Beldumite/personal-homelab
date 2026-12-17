@@ -1,0 +1,14 @@
+services:
+  navidrome:
+    image: deluan/navidrome:latest
+    user: 1000:1000 # must own the data folder and be able to read music folder(s). See Permissions below
+    ports:
+      - "4533:4533"
+    restart: unless-stopped
+    environment:
+      ND_CONFIGFILE: /home/${USERNAME}/apps/navidrome/data/navidrome.toml
+      ND_LASTFM_APIKEY: ${LASTFM_APIKEY}
+      ND_LASTFM_SECRET: ${LASTFM_SECRET}
+    volumes:
+      - "/home/${USERNAME}/apps/navidrome/data:/data"
+      - "/home/${USERNAME}/apps/samba/shared-disk/Music/:/music:ro"

@@ -1,0 +1,13 @@
+services:
+  couchdb:
+    image: couchdb:latest
+    container_name: couchdb-ols
+    environment:
+      COUCHDB_USER: ${USER_UNIVERSAL}
+      COUCHDB_PASSWORD: ${PASSWORD1}
+    volumes:
+      - ./couchdb-data:/opt/couchdb/data
+      - ./couchdb-etc:/opt/couchdb/etc/local.d
+    ports:
+      - 5984:5984
+    restart: unless-stopped
