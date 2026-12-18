@@ -14,3 +14,19 @@ Because of it's lowly nature, the server can't run most heavy service like llm, 
 		- Grafana
 		- Prometheus 
 	- TailScale (VPN access outside local network)
+
+## How to setup
+Prerequisites:
+1. Make sure you have a machine that is capable of running headless debian as the os, this include many things including old or new laptop or just straight up a real server
+2. install docker compose, tailscale and git + gh on the server
+---
+1. clone the repo 
+2. fill your own .env
+3. run this command
+
+```bash
+docker compose --env-file /home/beldumite/apps/.env config 
+```
+4. setup navidrome on the web ui
+5. search a youtube tutorial to setup couch db with obsidian
+6. done, all service should just work :>
