@@ -25,7 +25,8 @@ Prerequisites:
 3. run this command
 
 ```bash
-docker compose --env-file /home/beldumite/apps/.env config 
+docker compose --env-file /home/beldumite/apps/.env up -d
+# --env-file is needed to help docker point to the right env
 ```
 4. setup navidrome on the web ui
 5. search a youtube tutorial to setup couch db with obsidian
