@@ -22,7 +22,7 @@ Prerequisites:
 ---
 1. clone the repo 
 2. fill your own .env
-3. run this command
+3. run this command docker command
 
 ```bash
 docker compose --env-file /home/beldumite/apps/.env up -d
